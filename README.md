@@ -10,4 +10,4 @@ Team member
 670610722 ภูมิพัฒน์ ลิขิตตระกูลวงศ์    DevOps, Backend 
 670612130 วรณัฏฐ์ ธรรมวิทย์    Frontend, QA
 
-#Notion
+# Notion Link:
