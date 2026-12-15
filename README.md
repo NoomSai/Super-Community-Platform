@@ -12,7 +12,9 @@ Course project for 261361 Software Engineering, CMU (2/2569), team **NoomSai**.
 |---|---|
 | Staging | _TBD (Sprint 0)_ |
 | Production | _TBD (Release 1)_ |
-| Product backlog | [GitHub Issues](https://github.com/NoomSai/Super-Community-Platform/issues) |
+| Product backlog | [Project board](https://github.com/orgs/NoomSai/projects/3) |
+| Issues | [GitHub Issues](https://github.com/NoomSai/Super-Community-Platform/issues) |
+| Notion | [NoomSai workspace](https://reminiscent-laser-90d.notion.site/NoomSai-Super-Community-Platform-4284e51dd32a80909946fa62d9091e7f) |
 | Docs | [/docs](docs/) |
 
 ## Team
@@ -43,4 +45,4 @@ _Tech stack not chosen yet. This section will list the install, run, lint and te
 
 Rules for AI-assisted work are in [AGENTS.md](AGENTS.md).
 
-## Notion Link:
+
