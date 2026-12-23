@@ -1,0 +1,5 @@
+# Keep LF line endings in Git and on Windows. Shell scripts with CRLF do not run in Linux containers.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary

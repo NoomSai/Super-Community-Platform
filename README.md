@@ -29,12 +29,42 @@ Course project for 261361 Software Engineering, CMU (2/2569), team **NoomSai**.
 | 670610722 | ภูมิพัฒน์ ลิขิตตระกูลวงศ์ | DevOps, Backend |
 | 670612130 | วรณัฏฐ์ ธรรมวิทย์ | Frontend, QA |
 
+## Folders
+
+| Folder | What is in it |
+|---|---|
+| `frontend/` | Website: React, Vite, Tailwind CSS, shadcn/ui. One file per page in `src/pages/` |
+| `backend/` | API: Go, Gin, GORM. One package per feature in `internal/`, such as `internal/community/` |
+| `backend/internal/database/migrations/` | Database changes, one numbered SQL file each |
+| `deploy/` | Docker Compose for the server. Steps are in [deploy/README.md](deploy/README.md) |
+| `docs/` | Product requirements and other documents |
+
 ## Run locally
 
-_Tech stack not chosen yet. This section will list the install, run, lint and test commands._
+You need [Docker Desktop](https://www.docker.com/products/docker-desktop/), [Go 1.27](https://go.dev/dl/) and [Node.js 24](https://nodejs.org/).
 
-1. Clone the repo
-2. Copy `.env.example` to `.env` and fill in your own values (never commit `.env`)
+1. Start the database, from the repo root:
+   ```
+   docker compose -f compose.dev.yml up -d
+   ```
+2. Start the API:
+   ```
+   cd backend
+   cp .env.example .env
+   go run ./cmd/server migrate
+   go run ./cmd/server seed
+   go run ./cmd/server
+   ```
+3. Start the website, in a second terminal:
+   ```
+   cd frontend
+   corepack enable
+   pnpm install
+   pnpm dev
+   ```
+4. Open http://localhost:5173
+
+Never commit `.env`.
 
 ## How we work
 
