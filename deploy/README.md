@@ -16,7 +16,7 @@ docker compose pull
 docker compose up -d
 ```
 
-In `.env`, set the two passwords, our project name and port, and the Docker Hub account.
+In `.env`, set the two passwords, our project name and ports, and the Docker Hub account.
 
 ## New version
 
@@ -32,6 +32,15 @@ docker compose up -d
 - `cat logs/migration.log` ends with `seed finished`
 - `http://SERVER:PORT/api/health` shows `"status":"ok"` and the commit that is running
 - `http://SERVER:PORT` shows the sample communities
+
+## Look inside the database
+
+In [DBeaver](https://dbeaver.io), make a PostgreSQL connection through an SSH tunnel:
+
+- **SSH** tab: the server's address, our user name and password for the server
+- **Main** tab: host `localhost`, port `5009`, database `noomsai`, user `noomsai_app`, and `POSTGRES_APP_PASSWORD` from `.env`
+
+Only read data this way. Change tables with a file in `backend/internal/database/migrations/`.
 
 ## If something is wrong
 
