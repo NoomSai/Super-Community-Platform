@@ -16,18 +16,19 @@ Course project for 261361 Software Engineering, CMU (2/2569), team **NoomSai**.
 | Issues | [GitHub Issues](https://github.com/NoomSai/Super-Community-Platform/issues) |
 | Notion | [NoomSai workspace](https://reminiscent-laser-90d.notion.site/NoomSai-Super-Community-Platform-4284e51dd32a80909946fa62d9091e7f) |
 | Docs | [/docs](docs/) |
+| PRD | _TBD_ |
 
 ## Team
 
-| Student ID | Name | Role |
-|---|---|---|
-| 670610671 | กฤตภาส สุพรรณกุล | Database designer, Frontend |
-| 670610674 | กิตติภูมิ หนูอุดม | Frontend, Backend |
-| 670610675 | เกษมศักดิ์ สุทธใจ | Product Owner, Backend |
-| 670610680 | จันทร์จิรา ธนโชคนาวี | Project manager, Database designer and Dev, QA |
-| 670610708 | ธีร์จุฑา ก้อนสมบัติ | Product Owner, DevOps |
-| 670610722 | ภูมิพัฒน์ ลิขิตตระกูลวงศ์ | DevOps, Backend |
-| 670612130 | วรณัฏฐ์ ธรรมวิทย์ | Frontend, QA |
+| Student ID | Name | Role | GitHub |
+|---|---|---|---|
+| 670610671 | กฤตภาส สุพรรณกุล | Frontend, Backend | |
+| 670610674 | กิตติภูมิ หนูอุดม | Frontend, Backend | |
+| 670610675 | เกษมศักดิ์ สุทธใจ | BA, Backend | |
+| 670610680 | จันทร์จิรา ธนโชคนาวี | Scrum Master, SA, QA | |
+| 670610708 | ธีร์จุฑา ก้อนสมบัติ | Product Owner, BA, DevOps | |
+| 670610722 | ภูมิพัฒน์ ลิขิตตระกูลวงศ์ | DevOps, Backend | |
+| 670612130 | วรณัฏฐ์ ธรรมวิทย์ | Frontend, QA | |
 
 ## Run locally
 
