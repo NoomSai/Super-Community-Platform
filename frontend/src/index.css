@@ -1,71 +1,34 @@
 @import "tailwindcss";
 @import "@fontsource/ibm-plex-sans-thai/400.css";
 @import "@fontsource/ibm-plex-sans-thai/600.css";
-@import "@fontsource/pattaya/400.css";
 
 /* Colours use the shadcn/ui variable names, so components added later pick them up.
-   Placeholder look until the Figma design is ready: change the values here. */
+   Black, white and grey, like the NoomSai wireframe kit in Figma. Change the look here. */
 :root {
   --radius: 0.5rem;
-  --background: #f1f6f1;
-  --foreground: #2b0d12;
+  --background: #ffffff;
+  --foreground: #1c1c1c;
   --card: #ffffff;
-  --card-foreground: #2b0d12;
+  --card-foreground: #1c1c1c;
   --popover: #ffffff;
-  --popover-foreground: #2b0d12;
-  --primary: #a8151b;
-  --primary-foreground: #fff4dc;
-  --secondary: #dbe8de;
-  --secondary-foreground: #2b0d12;
-  --muted: #dbe8de;
-  --muted-foreground: #654345;
-  --accent: #dbe8de;
-  --accent-foreground: #2b0d12;
-  --destructive: #a8151b;
-  --border: #cbd8ce;
-  --input: #cbd8ce;
-  --ring: #c4512c;
-
-  /* Colours of Chiang Mai. --primary is lacquerware red and --foreground is lacquer black. */
-  --kwao: #ee7a1c; /* Flame of the forest, the provincial flower */
-  --gold: #f6c445; /* Gilded chedi of Doi Suthep */
-  --celadon: #cfe0d2; /* Celadon glaze */
+  --popover-foreground: #1c1c1c;
+  --primary: #1c1c1c;
+  --primary-foreground: #ffffff;
+  --secondary: #f3f3f3;
+  --secondary-foreground: #1c1c1c;
+  --muted: #f3f3f3;
+  --muted-foreground: #525252;
+  --accent: #f3f3f3;
+  --accent-foreground: #1c1c1c;
+  --destructive: #a31824;
+  --success: #11623a;
+  --border: #dedede;
+  --input: #8a8a8a;
+  --ring: #1c1c1c;
 }
 
 @theme inline {
   --font-sans: "IBM Plex Sans Thai", system-ui, sans-serif;
-  --font-display: "Pattaya", "IBM Plex Sans Thai", sans-serif;
-  --color-kwao: var(--kwao);
-  --color-gold: var(--gold);
-  --color-celadon: var(--celadon);
-
-  --animate-drive-in: drive-in 2.2s cubic-bezier(0.15, 0.7, 0.25, 1) both;
-  --animate-speak: speak 350ms cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
-  --animate-speak-briefly: speak-briefly 2.6s ease-out both;
-
-  @keyframes drive-in {
-    from {
-      transform: translateX(-70vw);
-    }
-  }
-  @keyframes speak {
-    from {
-      opacity: 0;
-      scale: 0.6;
-    }
-  }
-  @keyframes speak-briefly {
-    0%,
-    100% {
-      opacity: 0;
-      scale: 0.8;
-    }
-    10%,
-    85% {
-      opacity: 1;
-      scale: 1;
-    }
-  }
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -85,6 +48,7 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-success: var(--success);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -94,135 +58,11 @@
   * {
     @apply border-border outline-ring/50;
   }
+  /* Every size grows with this one. Larger than the browser's 16px, for older readers. */
   html {
-    @apply motion-safe:scroll-smooth;
+    font-size: 112.5%;
   }
   body {
     @apply bg-background text-foreground;
-  }
-}
-
-@layer components {
-  .road {
-    background:
-      repeating-linear-gradient(90deg, #f6c445 0 2.5rem, transparent 2.5rem 5rem) 0 62% / 100%
-        3px no-repeat,
-      #3d2226;
-  }
-
-  .songthaew-bubble::after {
-    content: "";
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    border: 7px solid transparent;
-    border-top-color: white;
-    translate: -50%;
-  }
-
-  /* The house that the red truck picked */
-  .picked {
-    border-radius: var(--radius);
-    background: var(--card);
-    box-shadow: 0 0 0 0.75rem var(--card);
-  }
-
-  /* Lanterns stand still at --rest when the visitor asks for less motion */
-  .lantern {
-    transform: translateY(var(--rest, 0));
-  }
-
-  /* Keep the lanterns clear of the words: faint behind them on a phone, to the right on a wide screen */
-  .night-sky {
-    mask-image: linear-gradient(to top, black 48%, rgb(0 0 0 / 0.3) 62%);
-  }
-  .night-lantern {
-    left: calc(var(--place) * 1%);
-  }
-  @media (width >= 48rem) {
-    .night-sky {
-      mask-image: none;
-    }
-    .night-lantern {
-      left: calc(46% + var(--place) * 0.54%);
-    }
-  }
-
-  .scroll-truck {
-    /* 1.75rem at each end leaves room for the speech bubble */
-    transform: translateX(calc(1.75rem + var(--progress, 0) * (100vw - 100% - 3.5rem)));
-  }
-  .scroll-truck svg {
-    transform: scaleX(var(--facing, 1));
-  }
-  .scroll-truck .songthaew-wheel {
-    transform: rotate(var(--wheel, 0deg));
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .lantern {
-      animation: rise 14s linear both;
-    }
-    .lantern-sway {
-      animation: sway 3.4s ease-in-out infinite alternate;
-    }
-    .picked svg {
-      animation: hop 700ms 450ms ease-out 2;
-    }
-    .tung {
-      transform-box: fill-box;
-      transform-origin: 50% 0;
-      animation: flutter 4.2s ease-in-out infinite alternate;
-    }
-    .animate-drive-in .songthaew-wheel,
-    .motion-safe\:animate-drive-in .songthaew-wheel {
-      animation: roll 2.2s cubic-bezier(0.15, 0.7, 0.25, 1) both;
-    }
-  }
-}
-
-@keyframes rise {
-  0% {
-    opacity: 0;
-    transform: translateY(0) scale(0.7);
-  }
-  6% {
-    opacity: 1;
-  }
-  85% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-62rem);
-  }
-}
-@keyframes sway {
-  from {
-    transform: translateX(-12px) rotate(-3deg);
-  }
-  to {
-    transform: translateX(12px) rotate(3deg);
-  }
-}
-@keyframes hop {
-  30% {
-    transform: translateY(-14px) rotate(-2deg);
-  }
-  60% {
-    transform: translateY(0) rotate(1.5deg);
-  }
-}
-@keyframes flutter {
-  from {
-    transform: rotate(-2.5deg) skewX(-2deg);
-  }
-  to {
-    transform: rotate(3deg) skewX(3deg);
-  }
-}
-@keyframes roll {
-  from {
-    transform: rotate(-1100deg);
   }
 }

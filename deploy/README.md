@@ -16,7 +16,7 @@ docker compose pull
 docker compose up -d
 ```
 
-In `.env`, set the two passwords, our project name and ports, and the Docker Hub account.
+In `.env`, set the two passwords. The other values are ready to use.
 
 ## New version
 
@@ -29,9 +29,9 @@ docker compose up -d
 ## Check
 
 - `docker compose ps` shows three containers that are `Up`, and the database is `healthy`
-- `cat logs/migration.log` ends with `seed finished`
+- `cat logs/migration.log` ends with `migrations finished`
 - `http://SERVER:PORT/api/health` shows `"status":"ok"` and the commit that is running
-- `http://SERVER:PORT` shows the sample communities
+- `http://SERVER:PORT` shows that all three parts work, and `ยังไม่มีชุมชน` next to Database, because it starts empty
 
 ## Look inside the database
 

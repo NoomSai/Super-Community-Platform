@@ -11,9 +11,6 @@ importers:
       '@fontsource/ibm-plex-sans-thai':
         specifier: ^5.3.1
         version: 5.3.1
-      '@fontsource/pattaya':
-        specifier: ^5.3.1
-        version: 5.3.1
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
@@ -92,9 +89,6 @@ packages:
 
   '@fontsource/ibm-plex-sans-thai@5.3.1':
     resolution: {integrity: sha512-mQhlrTl6FC1YYZQ/IpT2Kxk5s0qSW34wms3v+0bAz8WH5t2V/7QZadU1pgAKglJaAuejHMvpqvfOBBOkRsxZoA==}
-
-  '@fontsource/pattaya@5.3.1':
-    resolution: {integrity: sha512-KH4vyFqezaHn/iwxkFvkVb/EU3kF8boTg/hVV/fy56xHZ1HkeZ7PeLpB7PADxLDt0aaU3iNt6x09OVzCLTaZ3g==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -1097,8 +1091,6 @@ snapshots:
   '@exodus/bytes@1.16.0': {}
 
   '@fontsource/ibm-plex-sans-thai@5.3.1': {}
-
-  '@fontsource/pattaya@5.3.1': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:

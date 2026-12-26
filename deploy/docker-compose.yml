@@ -42,10 +42,10 @@ services:
       - POSTGRES_APP_PASSWORD=${POSTGRES_APP_PASSWORD}
     volumes:
       - ./logs:/app/logs
-    # Needs Docker Compose 2.30 or later. "seed" adds sample data: remove it for production.
+    # Creates or updates the tables and leaves them empty. Needs Docker Compose 2.30 or later.
     post_start:
       - user: root
-        command: ["sh", "-c", "set -o pipefail; { ./server migrate && ./server seed; } 2>&1 | tee -a logs/migration.log"]
+        command: ["sh", "-c", "set -o pipefail; ./server migrate 2>&1 | tee -a logs/migration.log"]
 
   frontend:
     depends_on:

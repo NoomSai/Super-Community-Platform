@@ -1,75 +1,37 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
-import { BookingSteps } from "@/components/BookingSteps";
-import { CommunityList } from "@/components/CommunityList";
-import { Hero } from "@/components/Hero";
-import { ScrollRoad } from "@/components/ScrollRoad";
-import { getCommunities, type Community } from "@/lib/api";
-import { copy, type Copy, type Language } from "@/lib/copy";
+import { LanguageSwitch } from "@/components/LanguageSwitch";
+import { SystemStatus } from "@/components/SystemStatus";
+import { copy, type Language } from "@/lib/copy";
 
-type State =
-  | { status: "loading" }
-  | { status: "error" }
-  | { status: "ready"; communities: Community[] };
-
+/** There are no communities to show yet, so the page shows whether each part of the system works. */
 export function HomePage() {
-  const [state, setState] = useState<State>({ status: "loading" });
   const [language, setLanguage] = useState<Language>("thai");
   const text = copy[language];
 
-  useEffect(() => {
-    const request = new AbortController();
-    getCommunities(request.signal)
-      .then((communities) => setState({ status: "ready", communities }))
-      .catch((error: unknown) => {
-        if (request.signal.aborted) return;
-        console.error(error);
-        setState({ status: "error" });
-      });
-    return () => request.abort();
-  }, []);
-
   return (
-    <div lang={text.lang}>
-      <Hero
-        text={text}
-        communities={state.status === "ready" ? state.communities : []}
-        language={language}
-        onLanguageChange={setLanguage}
-      />
-      {/* Woven hem in the style of Mae Chaem tin chok */}
-      <div className="h-24 bg-[url(/art/tin-chok.svg)] bg-size-[auto_100%] bg-repeat-x md:h-32" />
-      <main>
-        <section id="communities" className="mx-auto max-w-6xl px-5 py-16 md:py-24">
-          <h2 className="font-display text-4xl leading-snug md:text-5xl">{text.listHeading}</h2>
-          <div className="mt-3 min-h-96">
-            <Communities state={state} text={text} />
-          </div>
-        </section>
-        <BookingSteps text={text} />
-      </main>
-      <footer className="bg-foreground pb-16 text-background">
-        <div className="mx-auto max-w-6xl px-5 py-10 text-sm leading-relaxed">
-          <p className="text-base font-semibold">Super Community Platform</p>
-          <p className="mt-2">{text.trialNotice}</p>
-          <p>{text.team}</p>
+    <div lang={text.lang} className="flex min-h-dvh flex-col">
+      <header className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-4">
+        <p className="font-semibold">Super Community Platform</p>
+        <LanguageSwitch current={language} onChange={setLanguage} />
+      </header>
+      <main className="mx-auto grid w-full max-w-6xl flex-1 content-center gap-12 px-5 py-10 lg:grid-cols-2 lg:items-center lg:gap-20">
+        <div>
+          <h1 className="text-4xl leading-snug font-semibold sm:text-5xl sm:leading-snug">
+            {/* Browsers can break a line inside a Thai word, so each phrase stays in one piece */}
+            {text.heading.map((phrase) => (
+              <span key={phrase} className="block whitespace-nowrap">
+                {phrase}
+              </span>
+            ))}
+          </h1>
+          <p className="mt-4 max-w-md text-lg leading-relaxed text-pretty">{text.intro}</p>
         </div>
+        <SystemStatus text={text} />
+      </main>
+      <footer className="mx-auto w-full max-w-6xl px-5 py-6 text-sm text-muted-foreground">
+        {text.team}
       </footer>
-      <ScrollRoad />
     </div>
   );
-}
-
-function Communities({ state, text }: { state: State; text: Copy }) {
-  if (state.status === "loading") {
-    return <p role="status">{text.loading}</p>;
-  }
-  if (state.status === "error") {
-    return (
-      <p role="alert" className="text-destructive">
-        {text.loadFailed}
-      </p>
-    );
-  }
-  return <CommunityList communities={state.communities} text={text} />;
 }

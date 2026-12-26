@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 
 import { HomePage } from "./HomePage";
@@ -9,58 +9,87 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-function stubApi(response: Response) {
-  const fetchStub = vi.fn().mockResolvedValue(response);
-  vi.stubGlobal("fetch", fetchStub);
-  return fetchStub;
+/** Answers /api/health with these responses in turn, and /api/communities with this many rows. */
+function stubApi(health: Response[], communities = 0) {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (path: string) => {
+      if (path === "/api/health") return health.shift();
+      if (path === "/api/communities") return Response.json(Array(communities).fill({}));
+      throw new Error(`unexpected path ${path}`);
+    }),
+  );
 }
 
-function community(id: string, name: string, district: string) {
-  return { id, slug: id, name, district, description: "", knownFor: "", theme: "", coverUrl: null };
+const healthy = () => Response.json({ status: "ok", version: "test" });
+const databaseDown = () => Response.json({ status: "database unavailable" }, { status: 503 });
+
+/** The words next to Frontend, Backend and Database, once the check is done. */
+async function statuses() {
+  await screen.findByText(/เช็คล่าสุด/);
+  return ["Frontend", "Backend", "Database"].map((part) => {
+    const row = within(screen.getByText(part).closest("li")!);
+    return row.getByText(/ใช้งานได้|ใช้งานไม่ได้|ยังเช็คไม่ได้/).textContent;
+  });
 }
 
-test("shows every community that the API returns", async () => {
-  const many = Array.from({ length: 30 }, (_, index) => community(`${index}`, `ชุมชน ${index}`, ""));
-  const fetchStub = stubApi(Response.json(many));
+test("shows that all three parts work", async () => {
+  stubApi([healthy()]);
 
   render(<HomePage />);
 
-  expect(await screen.findByRole("heading", { name: "ชุมชน 29" })).toBeTruthy();
-  expect(screen.getByText("ตอนนี้มี 30 ชุมชน")).toBeTruthy();
-  expect(fetchStub.mock.calls[0][0]).toBe("/api/communities");
+  expect(await statuses()).toEqual(["ใช้งานได้", "ใช้งานได้", "ใช้งานได้"]);
+  expect(screen.getByText("ยังไม่มีชุมชน")).toBeTruthy();
 });
 
-test("finds a community by its district", async () => {
-  stubApi(Response.json([community("1", "ชุมชนหนึ่ง", "แม่ริม"), community("2", "ชุมชนสอง", "หางดง")]));
+test("counts the communities in the database", async () => {
+  stubApi([healthy()], 8);
 
   render(<HomePage />);
-  fireEvent.change(await screen.findByRole("searchbox"), { target: { value: "หางดง" } });
 
-  expect(screen.getByRole("heading", { name: "ชุมชนสอง" })).toBeTruthy();
-  expect(screen.queryByRole("heading", { name: "ชุมชนหนึ่ง" })).toBeNull();
+  expect(await screen.findByText("มี 8 ชุมชน")).toBeTruthy();
 });
 
-test("tells the visitor when the API fails", async () => {
+test("shows when only the database is down", async () => {
+  stubApi([databaseDown()]);
+
+  render(<HomePage />);
+
+  expect(await statuses()).toEqual(["ใช้งานได้", "ใช้งานได้", "ใช้งานไม่ได้"]);
+});
+
+test("does not guess about the database when the backend is down", async () => {
   vi.spyOn(console, "error").mockImplementation(() => {});
-  stubApi(new Response(null, { status: 500 }));
+  // What nginx answers when it cannot reach the backend
+  stubApi([new Response("<h1>502 Bad Gateway</h1>", { status: 502 })]);
 
   render(<HomePage />);
 
-  expect((await screen.findByRole("alert")).textContent).toContain("โหลดรายชื่อชุมชนไม่สำเร็จ");
+  expect(await statuses()).toEqual(["ใช้งานได้", "ใช้งานไม่ได้", "ยังเช็คไม่ได้"]);
+});
+
+test("checks again when the visitor asks", async () => {
+  stubApi([databaseDown(), healthy()]);
+
+  render(<HomePage />);
+  expect((await statuses())[2]).toBe("ใช้งานไม่ได้");
+  fireEvent.click(screen.getByRole("button", { name: "เช็คอีกครั้ง" }));
+
+  await vi.waitFor(async () => expect((await statuses())[2]).toBe("ใช้งานได้"));
 });
 
 test("switches the page between Thai, Kham Mueang and English", async () => {
-  stubApi(Response.json([]));
+  stubApi([healthy()]);
 
   render(<HomePage />);
-  await screen.findByText("ยังไม่มีชุมชนในระบบ");
+  await statuses();
 
   fireEvent.click(screen.getByRole("button", { name: "คำเมือง" }));
-  expect(screen.getByRole("heading", { name: "จองจะใด" })).toBeTruthy();
+  expect(screen.getByRole("button", { name: "ผ่อแหมกำ" })).toBeTruthy();
 
   fireEvent.click(screen.getByRole("button", { name: "EN" }));
-  expect(screen.getByRole("heading", { name: "How to book" })).toBeTruthy();
+  expect(screen.getByRole("heading", { name: "System status" })).toBeTruthy();
 
   fireEvent.click(screen.getByRole("button", { name: "ไทย" }));
-  expect(screen.getByRole("heading", { name: "จองยังไง" })).toBeTruthy();
+  expect(screen.getByRole("heading", { name: "สถานะระบบ" })).toBeTruthy();
 });
