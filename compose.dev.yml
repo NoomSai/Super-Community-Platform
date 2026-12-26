@@ -1,0 +1,18 @@
+# PostgreSQL for development on your own machine:
+#   docker compose -f compose.dev.yml up -d
+# The server uses deploy/docker-compose.yml instead.
+name: noomsai-dev
+services:
+  db:
+    image: postgres:18-alpine
+    ports:
+      - "127.0.0.1:5432:5432"
+    environment:
+      POSTGRES_DB: noomsai
+      POSTGRES_USER: noomsai_app
+      POSTGRES_PASSWORD: local-only
+    volumes:
+      - db-data:/var/lib/postgresql
+
+volumes:
+  db-data:
